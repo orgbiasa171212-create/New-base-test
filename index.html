@@ -1,307 +1,441 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>New Base Test CBT — Sistem Ujian Berbasis Komputer Terpadu</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New CBT Test</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --dark: #0f172a;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
+            background: var(--light);
+            min-height: 100vh;
+            color: var(--dark);
         }
-        .anti-photo-watermark {
-            pointer-events: none !important;
-            user-select: none !important;
-            background-image: repeating-linear-gradient(
-                -24deg,
-                transparent,
-                transparent 120px,
-                rgba(15, 23, 42, 0.025) 120px,
-                rgba(15, 23, 42, 0.025) 240px
-            );
+
+        .center-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
         }
-        .exam-watermark-layer,
-        .exam-watermark-layer * {
-            pointer-events: none !important;
-            user-select: none !important;
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
         }
-        @keyframes fadeSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
         }
-        .animate-fade-up {
-            animation: fadeSlideUp 0.22s ease-out forwards;
+
+        .card-lg { max-width: 500px; }
+        .card-md { max-width: 420px; }
+
+        h1, h2, h3, h4 { color: var(--dark); margin-bottom: 15px; }
+        h1 { font-size: 1.8rem; text-align: center; }
+        h2 { font-size: 1.4rem; }
+        h3 { font-size: 1.1rem; }
+
+        p { color: var(--gray); margin-bottom: 15px; line-height: 1.6; }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 12px;
         }
-        @media print {
-            body * { visibility: hidden; }
-            #printableReportArea,
-            #printableReportArea * {
-                visibility: visible;
-            }
-            #printableReportArea {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                background: #ffffff !important;
-                color: #0f172a !important;
-                padding: 16px;
-            }
-            .no-print { display: none !important; }
+
+        input, select, textarea {
+            border: 1px solid #cbd5e1;
+            background: white;
         }
-        .input-error { border-color: #ef4444 !important; }
-        .text-error { color: #dc2626; font-size: 0.75rem; margin-top: 0.25rem; }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--secondary); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-secondary { background: var(--gray); color: white; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .menu-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .menu-card:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+            transform: translateY(-3px);
+        }
+
+        .menu-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+        .hidden { display: none !important; }
+
+        .nav-bar {
+            background: var(--dark);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-bar h2 { color: white; margin: 0; font-size: 1.1rem; }
+        .nav-bar button { width: auto; padding: 8px 15px; margin: 0; }
+
+        .option-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-card:hover, .option-card.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-green { background: #dcfce7; color: #166534; }
+        .status-yellow { background: #fef3c7; color: #92400e; }
+        .status-red { background: #fee2e2; color: #991b1b; }
+        .status-blue { background: #dbeafe; color: #1e40af; }
+
+        .exam-item {
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .exam-item:hover { background: #f8fafc; }
+
+        .question-card {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 15px;
+        }
+
+        .option-label {
+            display: block;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+        }
+
+        .option-label:hover { background: #f1f5f9; }
+
+        .timer-box {
+            position: sticky;
+            top: 70px;
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #92400e;
+            margin-bottom: 20px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--success));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .link-box {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 6px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin: 5px 0 15px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .tab-btn.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .hidden-input { background: #f1f5f9; color: #888; cursor: not-allowed; }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .alert-info { background: #dbeafe; color: #1e40af; }
+        .alert-success { background: #dcfce7; color: #166534; }
+        .alert-warning { background: #fef3c7; color: #92400e; }
+        .alert-danger { background: #fee2e2; color: #991b1b; }
+
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen antialiased selection:bg-blue-600 selection:text-white">
-    <div id="appRoot" class="min-h-screen flex flex-col"></div>
+<body>
 
-    <div id="customDialogModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4 animate-fade-up">
-            <div class="flex items-start gap-3">
-                <div id="customDialogIcon" class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg shrink-0">
-                    <i class="fa-solid fa-circle-info"></i>
+<!-- ====================================== -->
+<!-- HALAMAN: PILIH JENIS PENGGUNA -->
+<!-- ====================================== -->
+<div id="page-selectMode" class="center-page">
+    <div class="card card-md">
+        <h1>📝 New CBT Test</h1>
+        <p class="text-center">Sistem Ujian Berbasis Komputer</p>
+        <h2 style="margin-top:30px;">Pilih Jenis Penggunaan</h2>
+        
+        <div class="option-card" id="optMandiri" onclick="pilihMode('mandiri')">
+            <h3>👤 Mandiri</h3>
+            <p>Gunakan sendiri atau untuk kelompok kecil, kelola ujian secara independen</p>
+        </div>
+        
+        <div class="option-card" id="optInstansi" onclick="pilihMode('instansi')">
+            <h3>🏢 Instansi</h3>
+            <p>Untuk sekolah/lembaga. Satu admin utama mengelola semua akun</p>
+        </div>
+
+        <button class="btn-primary mt-20" onclick="lanjutKeLogin()">Lanjut →</button>
+    </div>
+</div>
+
+<!-- ====================================== -->
+<!-- HALAMAN: BELUM ADA AKUN → BUAT ADMIN PERTAMA -->
+<!-- ====================================== -->
+<div id="page-createFirstAdmin" class="center-page hidden">
+    <div class="card card-md">
+        <h1 id="titleFirstAdmin">Buat Akun Pertama</h1>
+        <p id="descFirstAdmin" class="text-center">Belum ada akun terdaftar. Silakan buat akun utama Anda.</p>
+        
+        <div id="instansiFields" class="hidden">
+            <label>Nama Instansi</label>
+            <input type="text" id="namaInstansi" placeholder="Masukkan nama instansi">
+        </div>
+        
+        <label>Nama Lengkap</label>
+        <input type="text" id="namaAdmin" placeholder="Nama lengkap admin">
+        
+        <label>Username</label>
+        <input type="text" id="usernameAdmin" placeholder="Buat username">
+        
+        <label>Kata Sandi</label>
+        <input type="password" id="passwordAdmin" placeholder="Buat kata sandi">
+        
+        <label>Ulangi Kata Sandi</label>
+        <input type="password" id="passwordAdmin2" placeholder="Ulangi kata sandi">
+        
+        <button class="btn-success mt-20" onclick="buatAdminPertama()">✅ Buat Akun & Lanjutkan</button>
+        <button class="btn-secondary" onclick="kembaliKePilihMode()">← Kembali</button>
+    </div>
+</div>
+
+<!-- ====================================== -->
+<!-- HALAMAN: LOGIN -->
+<!-- ====================================== -->
+<div id="pageLogin" class="center-page hidden">
+    <div class="card card-md">
+        <h1>🔐 Masuk ke New CBT Test</h1>
+        <p class="text-center" id="loginSubtitle">Masukkan akun Anda</p>
+        
+        <label>Username</label>
+        <input type="text" id="loginUsername" placeholder="Masukkan username">
+        
+        <label>Kata Sandi</label>
+        <input type="password" id="loginPassword" placeholder="Masukkan kata sandi">
+        
+        <button class="btn-primary mt-20" onclick="masukSistem()">Masuk</button>
+        <button class="btn-secondary" onclick="kembaliKePilihMode()">← Kembali</button>
+    </div>
+</div>
+
+<!-- ====================================== -->
+<!-- HALAMAN: LANDING LINK INSTANSI/MANDIRI -->
+<!-- ====================================== -->
+<div id="pageLinks" class="center-page hidden">
+    <div class="card card-lg">
+        <h1>✅ Pendaftaran Berhasil!</h1>
+        <p class="text-center">Simpan dan bagikan link berikut kepada pihak terkait:</p>
+        
+        <div class="alert alert-info">
+            <strong>🔗 Link Panel Admin:</strong><br>
+            <div class="link-box" id="linkAdmin"></div>
+            <button class="btn-secondary" style="width:auto; padding:6px 12px; font-size:0.85rem;" onclick="salinLink('linkAdmin')">Salin Link</button>
+        </div>
+        
+        <div class="alert alert-success">
+            <strong>🔗 Link Peserta Ujian:</strong><br>
+            <div class="link-box" id="linkPeserta"></div>
+            <button class="btn-secondary" style="width:auto; padding:6px 12px; font-size:0.85rem;" onclick="salinLink('linkPeserta')">Salin Link</button>
+        </div>
+        
+        <p class="text-center mt-20">
+            <button class="btn-primary" onclick="bukaPanelAdmin()">🚀 Buka Panel Admin Sekarang</button>
+        </p>
+    </div>
+</div>
+
+<!-- ====================================== -->
+<!-- HALAMAN: DASBOR ADMIN -->
+<!-- ====================================== -->
+<div id="pageAdmin" class="hidden">
+    <div class="nav-bar">
+        <h2>⚙️ Panel Admin — <span id="adminNamaTampil"></span></h2>
+        <button class="btn-danger" onclick="keluarSistem()">Keluar</button>
+    </div>
+    
+    <div class="container">
+        <h2 style="text-align:center; margin:30px 0;">Selamat Datang di Panel Admin</h2>
+        
+        <div class="grid-3 mb-20">
+            <div class="menu-card" onclick="bukaMenu('ujian')">
+                <div class="icon">📝</div>
+                <h3>Kelola Ujian</h3>
+                <p>Buat & atur ujian</p>
+            </div>
+            <div class="menu-card" onclick="bukaMenu('security')">
+                <div class="icon">🛡️</div>
+                <h3>Anti Kecurangan</h3>
+                <p>Pengaturan keamanan</p>
+            </div>
+            <div class="menu-card" onclick="bukaMenu('pengguna')">
+                <div class="icon">👥</div>
+                <h3>Data Pengguna</h3>
+                <p>Kelola akun siswa & admin</p>
+            </div>
+        </div>
+
+        <!-- MENU: KELOLA UJIAN -->
+        <div id="menu-ujian" class="hidden">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTabUjian('daftar')">Daftar Ujian</button>
+                <button class="tab-btn" onclick="switchTabUjian('folder')">Folder Ujian</button>
+                <button class="tab-btn" onclick="switchTabUjian('buat')">Buat Ujian Baru</button>
+            </div>
+            
+            <div id="tab-daftarUjian" class="tab-content">
+                <h3>Daftar Ujian</h3>
+                <div id="daftarUjianList">
+                    <p>Belum ada ujian. Silakan buat ujian baru.</p>
                 </div>
-                <div class="space-y-1 flex-1">
-                    <h3 id="customDialogTitle" class="text-base font-extrabold text-slate-900">Informasi</h3>
-                    <p id="customDialogBody" class="text-xs text-slate-600 leading-relaxed whitespace-pre-line"></p>
+            </div>
+            
+            <div id="tab-folderUjian" class="tab-content hidden">
+                <h3>Kelola Folder Ujian</h3>
+                <input type="text" id="namaFolderBaru" placeholder="Nama folder baru">
+                <button class="btn-success" onclick="tambahFolder()">+ Buat Folder</button>
+                <div id="daftarFolder" class="mt-20">
+                    <p>Belum ada folder. Silakan buat folder terlebih dahulu.</p>
                 </div>
             </div>
-            <div id="customDialogActions" class="flex items-center justify-end gap-2 pt-2">
-                <button type="button" id="customDialogOkBtn" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
-                    Mengerti
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div id="fullscreenLockOverlay" style="pointer-events: none;" class="fixed inset-0 z-40 hidden bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-rose-200 p-6 text-center space-y-4 animate-fade-up">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">
-                <i class="fa-solid fa-expand"></i>
-            </div>
-            <div class="space-y-1.5">
-                <h3 class="text-base font-extrabold text-slate-900">Mode Layar Penuh Diperlukan</h3>
-                <p id="fullscreenLockMessage" class="text-xs text-slate-600 leading-relaxed">
-                    Keluar dari mode layar penuh terdeteksi. Kembali ke mode layar penuh untuk melanjutkan pengerjaan ujian.
-                </p>
-            </div>
-            <button type="button" onclick="reenterExamFullscreenNow()"
-                class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
-                <i class="fa-solid fa-expand mr-1.5"></i>Kembali ke Layar Penuh Sekarang
-            </button>
-        </div>
-    </div>
-
-    <div id="dynamicContentModal" style="pointer-events: none;" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-        <div id="dynamicModalCard" class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-fade-up">
-            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
-                <h3 id="dynamicModalTitle" class="text-sm font-extrabold tracking-tight">Modal</h3>
-                <button type="button" onclick="closeDynamicModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div id="dynamicModalBody" class="p-5 max-h-[80vh] overflow-y-auto"></div>
-        </div>
-    </div>
-
-    <video id="proctorCameraVideo" autoplay playsinline muted class="hidden"></video>
-    <canvas id="proctorSnapshotCanvas" width="240" height="180" class="hidden"></canvas>
-
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import {
-            getFirestore, doc, setDoc, onSnapshot, serverTimestamp
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-        // =====================================================================
-        // ⚠️ PERINGATAN KEAMANAN: Konfigurasi Firebase tersimpan di sisi klien
-        // Untuk produksi: batasi akses melalui Firebase Security Rules & aktifkan pengecekan aplikasi
-        // =====================================================================
-        const DEFAULT_FIREBASE_CONFIG = {
-            apiKey: "AIzaSyDemoKey-NewBaseTestCBT-2a347",
-            authDomain: "new-base-test-2a347.firebaseapp.com",
-            projectId: "new-base-test-2a347",
-            storageBucket: "new-base-test-2a347.appspot.com",
-            messagingSenderId: "102938475610",
-            appId: "1:102938475610:web:newbasetestcbt2a347"
-        };
-
-        const STORAGE_KEYS = {
-            CONFIG_CACHE: "nbt_cbt_config_v4",
-            LIVE_CACHE: "nbt_cbt_live_v4",
-            RESULTS_CACHE: "nbt_cbt_results_v4",
-            OFFLINE_QUEUE: "nbt_cbt_offline_queue_v4",
-            ACTIVE_SESSION: "nbt_cbt_active_session_v4",
-            CUSTOM_FB_CFG: "nbt_cbt_custom_fb_cfg_v4",
-            SESSION_TOKEN: "nbt_cbt_session_token_v4",
-            LOGIN_ATTEMPTS: "nbt_cbt_login_attempts_v4"
-        };
-
-        const SECURITY = {
-            SESSION_EXPIRY_HOURS: 8,
-            MAX_LOGIN_ATTEMPTS: 5,
-            LOGIN_COOLDOWN_MINUTES: 15,
-            VIOLATION_DEBOUNCE_MS: 1800,
-            MAX_SNAPSHOTS_PER_SESSION: 8,
-            OFFLINE_QUEUE_HASH_ALGO: "SHA-256"
-        };
-
-        let db = null;
-        let auth = null;
-        let cloudStatus = {
-            connected: false,
-            mode: "Mode Lokal / Offline",
-            lastSyncAt: null,
-            serverTimeOffsetMs: 0,
-            errorMsg: ""
-        };
-
-        // =====================================================================
-        // MODUL CBTFix
-        // =====================================================================
-        const CBTFix = (() => {
-            let observer = null;
-            function sanitizeStrayOverlays() {
-                try {
-                    const dynModal = document.getElementById("dynamicContentModal");
-                    if (dynModal) dynModal.style.pointerEvents = dynModal.classList.contains("hidden") ? "none" : "auto";
-                    const dlgModal = document.getElementById("customDialogModal");
-                    if (dlgModal) dlgModal.style.pointerEvents = dlgModal.classList.contains("hidden") ? "none" : "auto";
-                    const fsOverlay = document.getElementById("fullscreenLockOverlay");
-                    if (fsOverlay) fsOverlay.style.pointerEvents = fsOverlay.classList.contains("hidden") ? "none" : "auto";
-                    document.querySelectorAll(".exam-watermark-layer, .anti-photo-watermark").forEach(el => {
-                        el.style.pointerEvents = "none";
-                    });
-                } catch (err) {
-                    console.warn("CBTFix sanitize warning:", err);
-                }
-            }
-            function init() {
-                sanitizeStrayOverlays();
-                if (!observer) {
-                    observer = new MutationObserver(() => sanitizeStrayOverlays());
-                    observer.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "style"] });
-                }
-            }
-            return { init, sanitizeStrayOverlays };
-        })();
-
-        // =====================================================================
-        // UTILITAS KEAMANAN — DIPERBAIKI
-        // =====================================================================
-        async function sha256Hex(text) {
-            const raw = String(text ?? "");
-            try {
-                if (window.crypto && window.crypto.subtle) {
-                    const enc = new TextEncoder().encode(raw);
-                    const buf = await window.crypto.subtle.digest("SHA-256", enc);
-                    return Array.from(new Uint8Array(buf))
-                        .map(b => b.toString(16).padStart(2, "0"))
-                        .join("");
-                }
-            } catch (_) {}
-            let h1 = 0xdeadbeef ^ raw.length, h2 = 0x41c6ce57 ^ raw.length;
-            for (let i = 0; i < raw.length; i++) {
-                const ch = raw.charCodeAt(i);
-                h1 = Math.imul(h1 ^ ch, 2654435761);
-                h2 = Math.imul(h2 ^ ch, 1597334677);
-            }
-            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-            return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(16, "0");
-        }
-
-        function isSha256String(val) {
-            return typeof val === "string" && /^[a-f0-9]{64}$/i.test(val);
-        }
-
-        async function verifyPassword(inputPassword, storedPasswordHash) {
-            if (!storedPasswordHash || !isSha256String(storedPasswordHash)) return false;
-            const hashedInput = await sha256Hex(inputPassword);
-            return hashedInput.toLowerCase() === storedPasswordHash.toLowerCase();
-        }
-
-        function escapeHtml(str) {
-            return String(str ?? "")
-                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-        }
-
-        function generateId(prefix = "id") {
-            return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-        }
-
-        function formatDurationClock(totalSeconds) {
-            const sec = Math.max(0, Math.floor(totalSeconds));
-            const h = Math.floor(sec / 3600);
-            const m = Math.floor((sec % 3600) / 60);
-            const s = sec % 60;
-            if (h > 0) return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-        }
-
-        function formatTimestampId(ts) {
-            if (!ts) return "-";
-            try {
-                return new Date(ts).toLocaleString("id-ID", {
-                    day: "2-digit", month: "short", year: "numeric",
-                    hour: "2-digit", minute: "2-digit", second: "2-digit"
-                });
-            } catch (_) { return String(ts); }
-        }
-
-        function getServerTimeMs() {
-            return Date.now() + cloudStatus.serverTimeOffsetMs;
-        }
-
-        // =====================================================================
-        // 🔐 PENGELOLAAN SESI LOGIN — DITAMBAHKAN
-        // =====================================================================
-        function createSessionToken(userId, role) {
-            return {
-                userId,
-                role,
-                createdAt: getServerTimeMs(),
-                expiresAt: getServerTimeMs() + (SECURITY.SESSION_EXPIRY_HOURS * 60 * 60 * 1000),
-                tokenId: generateId("sess")
-            };
-        }
-
-        function isSessionValid(sessionToken) {
-            if (!sessionToken || !sessionToken.expiresAt) return false;
-            return getServerTimeMs() < sessionToken.expiresAt;
-        }
-
-        function saveSessionToken(token) {
-            localStorage.setItem(STORAGE_KEYS.SESSION_TOKEN, JSON.stringify(token));
-        }
-
-        function loadSessionToken() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEYS.SESSION_TOKEN);
-                return raw ? JSON.parse(raw) : null;
-            } catch { return null; }
-        }
-
-        function clearSessionToken() {
-            localStorage.removeItem(STORAGE_KEYS.SESSION_TOKEN);
-        }
-
-        // =====================================================================
-        // 🔐 PEMBATASAN PERCOBA
+            
+            <div id="tab-buatUjian" class="tab-content hidden">
+                <h3>Buat Ujian Baru</h3>
+                <label>Judul Ujian</label>
+                <input type="text" id="judulUjian" placeholder="Masukkan judul ujian">
+                
+                <label>Deskripsi</label>
+                <textarea id="deskripsiUjian" rows="3" placeholder="Deskripsi singkat ujian"></textarea>
+                
+                <label>Pilih Folder</label>
+                <select id="pilihFolder">
+                    <option value="">-- Pilih Folder --</option>
+                </select>
+                
+                <label>Jenis Ujian</label>
+                <select id="jenisUjian" onchange="tampilkanInputSoal()">
+                    <option value="pg">Pilihan Ganda</option>
+                    <option value="pgk">Pilihan Ganda Kompleks</option>
+                    <option value="essay">Essay
