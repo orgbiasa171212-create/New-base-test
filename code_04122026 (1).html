@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New CBT Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --dark: #0f172a;
+        }
+        body {
+            background: var(--light);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+        .center-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            max-width: 420px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        h2 {
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 25px 0 15px;
+        }
+        p {
+            color: var(--gray);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .option-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option-card:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        .option-card.selected {
+            border-color: var(--primary);
+            background: #dbeafe;
+        }
+        .option-card h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        .option-card p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            text-align: left;
+        }
+        input, button {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+        input {
+            border: 1px solid #cbd5e1;
+        }
+        button {
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        .btn-secondary {
+            background: var(--gray);
+            color: white;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .mt-20 {
+            margin-top: 20px;
+        }
+        .link-box {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 6px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin: 5px 0 15px;
+        }
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .nav-bar {
+            background: var(--dark);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+        .nav-bar h2 {
+            color: white;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .nav-bar button {
+            width: auto;
+            padding: 8px 15px;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .menu-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .menu-card:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        .menu-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HALAMAN 1: PILIH MODE -->
+<div id="page-selectMode" class="center-page">
+    <div class="card">
+        <h1>📝 New CBT Test</h1>
+        <p>Sistem Ujian Berbasis Komputer</p>
+        <h2>Pilih Jenis Penggunaan</h2>
+        
+        <div class="option-card" id="optMandiri" onclick="pilihMode('mandiri')">
+            <h3>👤 Mandiri</h3>
+            <p>Gunakan sendiri atau kelompok kecil</p>
+        </div>
+        
+        <div class="option-card" id="optInstansi" onclick="pilihMode('instansi')">
+            <h3>🏢 Instansi</h3>
+            <p>Untuk sekolah/lembaga</p>
+        </div>
+
+        <button class="btn-primary mt-20" onclick="lanjutKeLogin()">Lanjut →</button>
+    </div>
+</div>
+
+<!-- HALAMAN 2: BUAT ADMIN PERTAMA -->
+<div id="page-createFirstAdmin" class="center-page hidden">
+    <div class="card">
+        <h1>Buat Akun Pertama</h1>
+        <p>Belum ada akun. Silakan buat akun utama.</p>
+        
+        <div id="instansiFields" class="hidden">
+            <label>Nama Instansi</label>
+            <input type="text" id="namaInstansi" placeholder="Masukkan nama instansi">
+        </div>
+        
+        <label>Nama Lengkap</label>
+        <input type="text" id="namaAdmin" placeholder="Nama lengkap">
+        
+        <label>Username</label>
+        <input type="text" id="usernameAdmin" placeholder="Buat username">
+        
+        <label>Kata Sandi</label>
+        <input type="password" id="passwordAdmin" placeholder="Buat kata sandi">
+        
+        <label>Ulangi Kata Sandi</label>
+        <input type="password" id="passwordAdmin2" placeholder="Ulangi kata sandi">
+        
+        <button class="btn-success mt-20" onclick="buatAdminPertama()">✅ Buat Akun</button>
+        <button class="btn-secondary" onclick="kembaliKePilihMode()">← Kembali</button>
+    </div>
+</div>
+
+<!-- HALAMAN 3: LOGIN -->
+<div id="pageLogin" class="center-page hidden">
+    <div class="card">
+        <h1>🔐 Masuk</h1>
+        <p id="loginSubtitle">Masukkan akun Anda</p>
+        
+        <label>Username</label>
+        <input type="text" id="loginUsername" placeholder="Masukkan username">
+        
+        <label>Kata Sandi</label>
+        <input type="password" id="loginPassword" placeholder="Masukkan kata sandi">
+        
+        <button class="btn-primary mt-20" onclick="masukSistem()">Masuk</button>
+        <button class="btn-secondary" onclick="kembaliKePilihMode()">← Kembali</button>
+    </div>
+</div>
+
+<!-- HALAMAN 4: LINK SETELAH DAFTAR -->
+<div id="pageLinks" class="center-page hidden">
+    <div class="card">
+        <h1>✅ Berhasil!</h1>
+        <p>Simpan link berikut:</p>
+        
+        <div class="alert alert-info">
+            <strong>🔗 Link Admin:</strong>
+            <div class="link-box" id="linkAdmin"></div>
+        </div>
+        <div class="alert alert-success">
+            <strong>🔗 Link Peserta:</strong>
+            <div class="link-box" id="linkPeserta"></div>
+        </div>
+        
+        <button class="btn-primary mt-20" onclick="bukaPanelAdmin()">🚀 Buka Panel Admin</button>
+    </div>
+</div>
+
+<!-- HALAMAN 5: DASBOR ADMIN -->
+<div id="pageAdmin" class="hidden">
+    <div class="nav-bar">
+        <h2>⚙️ Panel Admin</h2>
+        <button class="btn-secondary" onclick="keluarSistem()">Keluar</button>
+    </div>
+    <div class="container">
+        <h2>Selamat Datang!</h2>
+        <div class="grid-3">
+            <div class="menu-card">
+                <div class="icon">📝</div>
+                <h3>Kelola Ujian</h3>
+                <p>Buat & atur ujian</p>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🛡️</div>
+                <h3>Anti Kecurangan</h3>
+                <p>Pengaturan keamanan</p>
+            </div>
+            <div class="menu-card">
+                <div class="icon">👥</div>
+                <h3>Data Pengguna</h3>
+                <p>Kelola akun</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let modeTerpilih = '';
+
+function tampilkanHalaman(id) {
+    ['page-selectMode', 'page-createFirstAdmin', 'pageLogin', 'pageLinks', 'pageAdmin'].forEach(function(hlm) {
+        document.getElementById(hlm).classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function pilihMode(mode) {
+    modeTerpilih = mode;
+    document.getElementById('optMandiri').classList.remove('selected');
+    document.getElementById('optInstansi').classList.remove('selected');
+    if (mode === 'mandiri') {
+        document.getElementById('optMandiri').classList.add('selected');
+    } else {
+        document.getElementById('optInstansi').classList.add('selected');
+    }
+}
+
+function lanjutKeLogin() {
+    if (!modeTerpilih) {
+        alert('Silakan pilih jenis penggunaan dulu!');
+        return;
+    }
+    const data = localStorage.getItem('newcbt_data');
+    if (!data) {
+        document.getElementById('instansiFields').classList.toggle('hidden', modeTerpilih !== 'instansi');
+        tampilkanHalaman('page-createFirstAdmin');
+    } else {
+        tampilkanHalaman('pageLogin');
+    }
+}
+
+function kembaliKePilihMode() {
+    modeTerpilih = '';
+    document.getElementById('optMandiri').classList.remove('selected');
+    document.getElementById('optInstansi').classList.remove('selected');
+    tampilkanHalaman('page-selectMode');
+}
+
+function buatAdminPertama() {
+    const nama = document.getElementById('namaAdmin').value.trim();
+    const user = document.getElementById('usernameAdmin').value.trim();
+    const pass = document.getElementById('passwordAdmin').value;
+    const pass2 = document.getElementById('passwordAdmin2').value;
+    let namaInstansi = '';
+    if (document.getElementById('namaInstansi')) {
+        namaInstansi = document.getElementById('namaInstansi').value.trim();
+    }
+    
+    if (!nama || !user || !pass) {
+        alert('Silakan lengkapi semua data!');
+        return;
+    }
+    if (pass !== pass2) {
+        alert('Kata sandi tidak sama!');
+        return;
+    }
+    
+    const data = {
+        mode: modeTerpilih,
+        namaInstansi: namaInstansi,
+        adminUtama: { nama: nama, username: user, password: pass },
+        admins: [{ nama: nama, username: user, password: pass, peran: 'utama' }],
+        pesertas: [],
+        ujians: [],
+        folders: []
+    };
+    
+    localStorage.setItem('newcbt_data', JSON.stringify(data));
+    
+    const baseUrl = window.location.href.split('#')[0];
+    document.getElementById('linkAdmin').textContent = baseUrl + '#admin';
+    document.getElementById('linkPeserta').textContent = baseUrl + '#peserta';
+    
+    tampilkanHalaman('pageLinks');
+}
+
+function masukSistem() {
+    const user = document.getElementById('loginUsername').value.trim();
+    const pass = document.getElementById('loginPassword').value;
+    const data = JSON.parse(localStorage.getItem('newcbt_data') || '{}');
+    
+    if (!data.admins) {
+        alert('Data tidak ditemukan!');
+        return;
+    }
+    
+    const ditemukan = data.admins.find(function(a) {
+        return a.username === user && a.password === pass;
+    });
+    if (ditemukan) {
+        tampilkanHalaman('pageAdmin');
+    } else {
+        alert('Username atau kata sandi salah!');
+    }
+}
+
+function bukaPanelAdmin() {
+    tampilkanHalaman('pageAdmin');
+}
+
+function keluarSistem() {
+    if (confirm('Yakin ingin keluar?')) {
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+        modeTerpilih = '';
+        tampilkanHalaman('page-selectMode');
+    }
+}
+</script>
+
+</body>
+</html>
